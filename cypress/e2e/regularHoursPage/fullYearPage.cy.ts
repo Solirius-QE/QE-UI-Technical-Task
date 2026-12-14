@@ -13,6 +13,12 @@ describe('Full year Page', () => {
         fullYearPage.getDaysWorkedInput().type('abc');
         globalPage.continueButton().click();
         globalPage.error().should('be.visible');
+        fullYearPage.getDaysWorkedInput().clear().type('0');
+        globalPage.continueButton().click();
+        globalPage.error().should('be.visible');
+        fullYearPage.getDaysWorkedInput().clear().type('8');
+        globalPage.continueButton().click();
+        globalPage.error().should('be.visible');
     });
 
     it('User should be able to proceed after entering valid data in the number of days worked per week input', () => {

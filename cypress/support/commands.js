@@ -1,21 +1,28 @@
 import { IrregularHoursQuestionPage } from './pageObjects/irregularHoursQuestionPageObjects';
+import { GlobalPage } from './pageObjects/globalPageObjects';
 
 const irregularHoursQuestionPage = new IrregularHoursQuestionPage();
+const globalPage = new GlobalPage();
 
 Cypress.Commands.add('visitHomepage', () => {
-    cy.visit("https://www.gov.uk/calculate-your-holiday-entitlement")
+    cy.visit('/calculate-your-holiday-entitlement')
 });
 
 Cypress.Commands.add('navigateToIrregularHoursPage', () => {
-    cy.visit("https://www.gov.uk/calculate-your-holiday-entitlement/y")
+    cy.visit('/calculate-your-holiday-entitlement/y');
     irregularHoursQuestionPage.getRadioButtonYes().click();
-    irregularHoursQuestionPage.continueButton().click();
+    globalPage.continueButton().click();
 });
 
-Cypress.Commands.add('getPastQuestions', () => {
-    return cy.get('.govuk-summary-list__key');
+Cypress.Commands.add('navigateToRegularHoursPage', () => {
+    cy.visit('/calculate-your-holiday-entitlement/y');
+    irregularHoursQuestionPage.getRadioButtonNo().click();
+    globalPage.continueButton().click();
 });
 
-Cypress.Commands.add('getPastAnswers', () => {
-    return cy.get('.govuk-summary-list__value');
+Cypress.Commands.add('navigateToDaysWorkedPerWeekPage', () => {
+    cy.navigateToRegularHoursPage();
+    globalPage.getRadios().eq(0).click();
+    globalPage.continueButton().click();
 });
+

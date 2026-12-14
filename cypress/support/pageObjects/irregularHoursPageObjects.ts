@@ -10,5 +10,4 @@ export class IrregularHoursPage {
     getFirstChangeAnswerLink() {
         return cy.get('.govuk-summary-list__actions a').first();
     }
-
 }

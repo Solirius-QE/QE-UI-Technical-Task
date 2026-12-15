@@ -31,13 +31,9 @@ npx cypress run --spec "cypress/e2e/journeys/**"
 npx cypress run --spec "cypress/e2e/regularHoursPage/**"
 ```
 
-## Viewing the accessibility page (Part 2)
+## Findings for the accessibility task (Part 2)
 
-```bash
-npm start
-```
-
-Then open http://localhost:8080/ in your browser. The findings are in [`ACCESSIBILITY.md`](./ACCESSIBILITY.md).
+The findings are in [`ACCESSIBILITY.md`](./ACCESSIBILITY.md).
 
 ## Project structure
 

@@ -1,6 +1,4 @@
-import { DaysWorkedPerWeekPage } from '../../support/pageObjects/daysWokedPerWeekPageObjects';    
 import { GlobalPage } from '../../support/pageObjects/globalPageObjects';
-const daysWorkedPerWeekPage = new DaysWorkedPerWeekPage();
 const globalPage = new GlobalPage();
 
 describe('Days worked per week Page', () => {

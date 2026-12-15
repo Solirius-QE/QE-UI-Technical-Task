@@ -11,5 +11,5 @@ export const regularDpwStarting: Journey = {
     { "page": "leaveYearStart", "enterDate": {"day": "5", "month": "1", "year": "2026"} },
     { "page": "daysWorkedPerWeek", "enter": "5" }
   ],
-  "expect": { "summaryContains": "5 days holiday" }
+  "expect": { "summaryContains": "/\b5 days holiday" }
 }

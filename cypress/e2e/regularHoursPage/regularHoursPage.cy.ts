@@ -6,7 +6,6 @@ const globalPage = new GlobalPage();
 
 describe('Regular Hours Page', () => {
     beforeEach(() => {
-        cy.visitHomepage();
         cy.navigateToRegularHoursPage();
     });
 

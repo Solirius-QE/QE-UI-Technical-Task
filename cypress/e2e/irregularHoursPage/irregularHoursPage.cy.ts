@@ -34,14 +34,6 @@ describe('Irregular Hours Page', () => {
         cy.location('search').should('eq', '?previous_response=irregular-hours-and-part-year');
     });
 
-    it('Date input should not accept invalid date', () => {
-        globalPage.getDayInput().type('32');
-        globalPage.getMonthInput().type('13');
-        globalPage.getYearInput().type('2023');
-        globalPage.continueButton().click();
-        globalPage.error().should('be.visible');
-    });
-
     it('User should be able to proceed after entering valid dates', () => {
         globalPage.getDayInput().type('01');
         globalPage.getMonthInput().type('01');

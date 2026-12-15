@@ -1,5 +1,6 @@
 import { IrregularHoursPage } from '../../support/pageObjects/irregularHoursPageObjects';
 import { GlobalPage } from '../../support/pageObjects/globalPageObjects';
+import invalidData from '../../fixtures/invalidData.json';
 
 const globalPage = new GlobalPage();
 const irregularHoursPage = new IrregularHoursPage();
@@ -9,10 +10,17 @@ describe('Irregular Hours Page', () => {
         cy.navigateToIrregularHoursPage();
     });
 
-    it('User should be able to see the date selection fields and the continue button', () => {
-        globalPage.getDayInput().should('be.visible').should('be.visible');
-        globalPage.getMonthInput().should('be.visible').should('be.visible');
-        globalPage.getYearInput().should('be.visible').should('be.visible');
+    it('User should be able to see the date selection fields and not allow invalid dates', () => {
+        globalPage.getDayInput().should('be.visible');
+        globalPage.getMonthInput().should('be.visible');
+        globalPage.getYearInput().should('be.visible');
+        invalidData.invalidDate.forEach((date: { day: string; month: string; year: string }) => {
+            globalPage.getDayInput().clear().type(date.day);
+            globalPage.getMonthInput().clear().type(date.month);
+            globalPage.getYearInput().clear().type(date.year);
+            globalPage.continueButton().click();
+            globalPage.error().should('be.visible');
+        });
     });
 
     it('User should be able to see the past answers', () => {

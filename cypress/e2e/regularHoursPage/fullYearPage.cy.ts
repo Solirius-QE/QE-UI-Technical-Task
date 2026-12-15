@@ -1,5 +1,6 @@
 import { GlobalPage } from '../../support/pageObjects/globalPageObjects';
 import { FullYearPage } from '../../support/pageObjects/fullYearPageObjects';
+import invalidData from '../../fixtures/invalidData.json';
 
 const globalPage = new GlobalPage();
 const fullYearPage = new FullYearPage();
@@ -10,15 +11,18 @@ describe('Full year Page', () => {
     });
 
     it('User should not be able to enter invalid data in the number of days worked per week input', () => {
-        fullYearPage.getDaysWorkedInput().type('abc');
+        invalidData.invalidDaysWorkedPerWeek.forEach((value: string) => {
+            fullYearPage.getDaysWorkedInput().clear().type(value);
+            globalPage.continueButton().click();
+            globalPage.error().should('be.visible');
+        });
+    });
+
+    it('User should be able to proceed after entering valid data in the number of days worked per week input', () => {
+        fullYearPage.getDaysWorkedInput().type('5');
         globalPage.continueButton().click();
-        globalPage.error().should('be.visible');
-        fullYearPage.getDaysWorkedInput().clear().type('0');
-        globalPage.continueButton().click();
-        globalPage.error().should('be.visible');
-        fullYearPage.getDaysWorkedInput().clear().type('8');
-        globalPage.continueButton().click();
-        globalPage.error().should('be.visible');
+        cy.location('pathname').should('eq', '/calculate-your-holiday-entitlement/y/regular/days-worked-per-week/full-year/5.0');
+        globalPage.getSummary().should('contain.text', '28 days holiday');
     });
 
     it('User should be able to proceed after entering valid data in the number of days worked per week input', () => {

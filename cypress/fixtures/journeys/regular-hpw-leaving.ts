@@ -13,5 +13,5 @@ export const regularHpwLeaving: Journey = {
     { "page": "hoursWorkedPerWeek", "enter": "40" },
     { "page": "numberOfDaysWorkedPerWeek", "enter": "5" }
   ],
-  "expect": { "summaryContains": "95.8 days holiday" }
+  "expect": { "summaryContains": "95.8 hours holiday" }
 }

@@ -10,7 +10,9 @@ describe('Irregular Hours Page', () => {
     });
 
     it('User should be able to see the date selection fields and the continue button', () => {
-        irregularHoursPage.getDateInputs().should('be.visible').should('have.length', 3);
+        globalPage.getDayInput().should('be.visible').should('be.visible');
+        globalPage.getMonthInput().should('be.visible').should('be.visible');
+        globalPage.getYearInput().should('be.visible').should('be.visible');
     });
 
     it('User should be able to see the past answers', () => {
@@ -21,24 +23,22 @@ describe('Irregular Hours Page', () => {
 
     it('User should be able to change the past answer', () => {
         irregularHoursPage.getFirstChangeAnswerLink().should('be.visible').click();
-        cy.location('pathname').should('eq', 'previous_response=irregular-hours-and-part-year');
+        cy.location('search').should('eq', '?previous_response=irregular-hours-and-part-year');
     });
 
     it('Date input should not accept invalid date', () => {
-        irregularHoursPage.getDateInputs().eq(0).type('32');
-        irregularHoursPage.getDateInputs().eq(1).type('13');
-        irregularHoursPage.getDateInputs().eq(2).type('2023');
+        globalPage.getDayInput().type('32');
+        globalPage.getMonthInput().type('13');
+        globalPage.getYearInput().type('2023');
         globalPage.continueButton().click();
         globalPage.error().should('be.visible');
     });
 
     it('User should be able to proceed after entering valid dates', () => {
-        irregularHoursPage.getDateInputs().eq(0).type('01');
-        irregularHoursPage.getDateInputs().eq(1).type('01');
-        irregularHoursPage.getDateInputs().eq(2).type('2023');
+        globalPage.getDayInput().type('01');
+        globalPage.getMonthInput().type('01');
+        globalPage.getYearInput().type('2023');
         globalPage.continueButton().click();
-        cy.location('pathname').should('eq', '/calculate-your-holiday-entitlement/y/irregular-hours-and-part-year/your-holiday-entitlement');
+        cy.location('pathname').should('eq', '/calculate-your-holiday-entitlement/y/irregular-hours-and-part-year/2023-01-01');
     });
-
-
 })

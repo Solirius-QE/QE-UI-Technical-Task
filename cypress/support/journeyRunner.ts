@@ -6,8 +6,14 @@ export type PageName =
   | 'irregularHours'
   | 'regularHours'
   | 'daysWorkedPerWeek'
+  | 'compressedHours'
+  | 'calculateHolidayForDurationOf'
+  | 'startingDate'
+  | 'employmentEndDate'
+  | 'leaveYearStart'
   | 'fullYear'
-  | 'starting';
+  | 'numberOfDaysWorkedPerWeek'
+  | 'hoursWorkedPerWeek';
 
 export type Step =
   | { page: PageName; choose: string; enter?: never }

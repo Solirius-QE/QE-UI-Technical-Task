@@ -3,7 +3,6 @@ import { Journey } from "../../support/journeyRunner";
 export const regularDpwStarting: Journey = {
   "id": "regular-dwp-starting",
   "description": "Regular hours, days worked per week, starting part way through a leave year",
-  "source": "https://www.gov.uk/calculate-your-holiday-entitlement",
   "steps": [
     { "page": "irregularHours", "choose": "No" },
     { "page": "regularHours", "choose": "days worked per week" },

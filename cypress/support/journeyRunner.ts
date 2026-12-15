@@ -13,7 +13,10 @@ export type PageName =
   | 'leaveYearStart'
   | 'fullYear'
   | 'numberOfDaysWorkedPerWeek'
-  | 'hoursWorkedPerWeek';
+  | 'hoursWorkedPerWeek'
+  | 'hoursInEachShift'
+  | 'numberOfShifts'
+  | 'numberOfDaysInAShift';
 
 export type Step =
   | { page: PageName; choose: string; enter?: never }
@@ -23,7 +26,6 @@ export type Step =
 export interface Journey {
   id: string;
   description: string;
-  source?: string;
   steps: Step[];
   expect: {
     summaryContains?: string;

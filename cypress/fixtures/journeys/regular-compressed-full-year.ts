@@ -3,7 +3,6 @@ import { Journey } from "../../support/journeyRunner";
 export const regularCompressedFullYear: Journey = {
   "id": "full-year-40-hours-per-week",
   "description": "Full year, 40 hours per week",
-  "source": "https://www.gov.uk/calculate-your-holiday-entitlement",
   "steps": [
     { "page": "irregularHours", "choose": "No" },
     { "page": "regularHours", "choose": "compressed hours" },

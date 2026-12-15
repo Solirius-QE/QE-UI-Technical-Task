@@ -3,7 +3,6 @@ import { Journey } from "../../support/journeyRunner";
 export const regularHpwLeaving: Journey = {
   "id": "regular-hpw-leaving",
   "description": "Regular hours, hours worked per week, leaving part way through a leave year",
-  "source": "https://www.gov.uk/calculate-your-holiday-entitlement",
   "steps": [
     { "page": "irregularHours", "choose": "No" },
     { "page": "regularHours", "choose": "hours worked per week" },

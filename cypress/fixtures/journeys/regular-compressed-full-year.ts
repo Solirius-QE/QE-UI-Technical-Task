@@ -5,9 +5,9 @@ export const regularCompressedFullYear: Journey = {
   "description": "Full year, 40 hours per week",
   "steps": [
     { "page": "irregularHours", "choose": "No" },
-    { "page": "regularHours", "choose": "compressed hours" },
-    { "page": "compressedHours", "choose": "for a full leave year" },
-    { "page": "fullYear", "enter": "40" },
+    { "page": "basisOfCalculation", "choose": "compressed hours" },
+    { "page": "calculateHolidayForDurationOf", "choose": "for a full leave year" },
+    { "page": "hoursWorkedPerWeek", "enter": "40" },
     { "page": "numberOfDaysWorkedPerWeek", "enter": "5" }
   ],
   "expect": { "summaryContains": "224 hours and 0 minutes" }

@@ -1,13 +1,13 @@
 import { Journey } from "../../support/journeyRunner";
 
 export const irregularShiftsFullYear: Journey = {
-  "id": "full-year-40-hours-per-week",
-  "description": "Full year, 40 hours per week",
+  "id": "irregular-shifts-full-year",
+  "description": "Irregular hours, shift worker, full leave year",
   "steps": [
     { "page": "irregularHours", "choose": "Yes" },
     { "page": "leaveYearStart", "enterDate": {"day": "01", "month": "01", "year": "2023"} },
-    { "page": "regularHours", "choose": "shifts" },
-    { "page": "calculateHolidayForDurationOf", "choose": "for a full leave year" },
+    { "page": "basisOfCalculation", "choose": "shifts" },
+    { "page": "shiftWorkerBasis", "choose": "for a full leave year" },
     { "page": "hoursInEachShift", "enter": "8" },
     { "page": "numberOfShifts", "enter": "5" },
     { "page": "numberOfDaysInAShift", "enter": "100"}

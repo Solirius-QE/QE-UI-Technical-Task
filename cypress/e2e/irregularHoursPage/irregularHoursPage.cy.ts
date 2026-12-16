@@ -18,8 +18,10 @@ describe('Irregular Hours Page', () => {
             globalPage.getDayInput().clear().type(date.day);
             globalPage.getMonthInput().clear().type(date.month);
             globalPage.getYearInput().clear().type(date.year);
-            globalPage.continueButton().click();
+            globalPage.submitAndWaitForReload();
             globalPage.error().should('be.visible');
+            cy.location('pathname').should('eq', '/calculate-your-holiday-entitlement/y/irregular-hours-and-part-year');
+            cy.location('search').should('include', 'next=1');
         });
     });
 

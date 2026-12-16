@@ -13,8 +13,10 @@ describe('Full year Page', () => {
     it('User should not be able to enter invalid data in the number of days worked per week input', () => {
         invalidData.invalidDaysWorkedPerWeek.forEach((value: string) => {
             fullYearPage.getDaysWorkedInput().clear().type(value);
-            globalPage.continueButton().click();
+            globalPage.submitAndWaitForReload();
             globalPage.error().should('be.visible');
+            cy.location('pathname').should('eq', '/calculate-your-holiday-entitlement/y/regular/days-worked-per-week/full-year');
+            cy.location('search').should('include', 'next=1');
         });
     });
 
@@ -22,7 +24,7 @@ describe('Full year Page', () => {
         fullYearPage.getDaysWorkedInput().type('5');
         globalPage.continueButton().click();
         cy.location('pathname').should('eq', '/calculate-your-holiday-entitlement/y/regular/days-worked-per-week/full-year/5.0');
-        globalPage.getSummary().should('contain.text', '28 days holiday');
+        globalPage.summaryShouldContain('28 days holiday');
     });
 
     it('User should be able to see the past answer for number of days worked per week', () => {

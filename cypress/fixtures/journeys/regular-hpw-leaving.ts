@@ -5,7 +5,7 @@ export const regularHpwLeaving: Journey = {
   "description": "Regular hours, hours worked per week, leaving part way through a leave year",
   "steps": [
     { "page": "irregularHours", "choose": "No" },
-    { "page": "regularHours", "choose": "hours worked per week" },
+    { "page": "basisOfCalculation", "choose": "hours worked per week" },
     { "page": "calculateHolidayForDurationOf", "choose": "for someone leaving part way through a leave year" },
     { "page": "employmentEndDate", "enterDate": {"day": "05", "month": "06", "year": "2026"} },
     { "page": "leaveYearStart", "enterDate": {"day": "1", "month": "1", "year": "2026"} },

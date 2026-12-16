@@ -20,7 +20,7 @@ npm install
 Part 1 tests run against https://www.gov.uk through the `baseUrl` in `cypress.config.js`.
 
 ```bash
-npx cypress run   # headless run of all specs (npx cypress run)
+npx cypress run   # headless run of all specs
 npx cypress open  # interactive Cypress runner
 ```
 
@@ -30,10 +30,6 @@ To run one group of tests:
 npx cypress run --spec "cypress/e2e/journeys/**"
 npx cypress run --spec "cypress/e2e/regularHoursPage/**"
 ```
-
-## Findings for the accessibility task (Part 2)
-
-The findings are in [`ACCESSIBILITY.md`](./ACCESSIBILITY.md).
 
 ## Project structure
 
@@ -51,7 +47,7 @@ cypress/
 └── support/
     ├── commands.js                   custom navigation commands
     ├── commands.d.ts                 types for the custom commands
-    ├── journeyRunner.ts             Journey type and runJourney() function
+    ├── journeyRunner.ts              Journey type and runJourney() function
     └── pageObjects/                  selectors and helpers for each page
 ```
 
@@ -67,9 +63,9 @@ Journeys are data-driven because most routes differ only in their inputs. A jour
 ### Adding a journey
 
 1. Create a file in `cypress/fixtures/journeys/`, for example `regular-dpw-leaving.ts`.
-2. Export a `Journey` object, with each step naming a page from `PageName` in `journeyRunner.ts`.
-3. Import it into `cypress/e2e/journeys/journeys.cy.ts` and add an `it` block that calls `runJourney()`.
-4. Run `npm run typecheck` to check the types.
+2. If the journey reaches a page that is not yet in `questionKeys` (in `cypress/support/journeyRunner.ts`), add the page name and its `data-question-key`. You can find the key on the page's `<form>` element.
+3. Export a `Journey` object. Each step's `page` must be a name from `questionKeys`, and `expect.summaryContains` is plain text.
+4. Import it into `cypress/e2e/journeys/journeys.cy.ts` and add an `it` block that calls `runJourney()`.
 
 ## Coverage
 
@@ -88,7 +84,7 @@ Journeys are data-driven because most routes differ only in their inputs. A jour
 
 ### Not covered
 
-- Some combinations of the holiday calculation was performed but not all of them were covered.
+- Some combinations of the holiday calculation is performed but not all of them were covered.
 
 ## Known limitations
 
@@ -98,7 +94,7 @@ Journeys are data-driven because most routes differ only in their inputs. A jour
 
 ## Accessibility findings (Part 2)
 
-The findings are in [`ACCESSIBILITY.md`](./ACCESSIBILITY.md). They include a summary table, the WCAG criterion for each issue, and a bug report with reproduction steps.
+The findings are in [`ACCESSIBILITY.md`](./ACCESSIBILITY.md). This includes a summary table of accessibility issues found.
 
 ## Tools
 

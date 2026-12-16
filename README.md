@@ -1,51 +1,102 @@
-# Solirius QE UI Technical Task
+# QE UI Technical Task
 
-Your task is to create a functional automated UI test suite using JavaScript, TypeScript, or a language of your choice. We would prefer you to use tools like Playwright or Cypress. However should you opt to use a different tool, such as Selenium with Java, we will inquire as to your reasoning's into why you did not opt for an alternative framework or language.
+This repository contains two pieces of work for the Solirius QE UI technical task:
 
-There are no trick questions; we want to see your solution work, analyse your code structure, and understand your thought process.
+- **Part 1: automated UI tests** for the GOV.UK "Calculate your holiday entitlement" service (https://www.gov.uk/calculate-your-holiday-entitlement), written with Cypress and TypeScript.
+- **Part 2 (bonus): accessibility review** of the local `public/index.html` page. The findings are in [`ACCESSIBILITY.md`](./ACCESSIBILITY.md).
 
-## 📝 The Task - Part 1
+## Prerequisites
 
-On a public facing UK Government webpage 'Calculate your holiday entitlement', please write a working automated UI test suite. If the language/framework you decide to use supports BDD/Gherkin, you have the choice to use this or not. Though its usage is optional and therefore won't impact scoring.
-An example feature file has been added to this repository should it be needed for reference.
+- Node.js and npm. Check the Node version required by Cypress 16 before installing.
 
-You have autonomy on this task, the only remits are that you keep to the language and tools we have mentioned, that you provide a working solution and clear instructions on how to build and execute your solution.
+## Setup
 
-We are looking for a demonstration of your technical skills, your ability to write a clear working solution that can be shared, and your 'tester mindset'.
+```bash
+npm install
+```
 
-The URL for 'Calculate your holiday entitlement': https://www.gov.uk/calculate-your-holiday-entitlement
+## Running the tests
 
-## 🎢 The Task - Part 2 (bonus task)
+Part 1 tests run against https://www.gov.uk through the `baseUrl` in `cypress.config.js`.
 
-At Solirius, we prioritise Accessibility. While we understand that not everyone may meet our understanding of the subject, we are eager to gauge your knowledge and awareness in this area.
+```bash
+npx cypress run   # headless run of all specs
+npx cypress open  # interactive Cypress runner
+```
 
-Task two is to launch the basic web page we have created 'index.html' and provide us with a list of Accessibility issues/bugs you can find.
+To run one group of tests:
 
-You can provide your list of answers anywhere you like, but tell us where you have put them. (e.g. within you README.md). Finally please provide at least one of them in the format of a Bug report. (doesn't have to be more then 1 in this format, the others can just be a quick list).
+```bash
+npx cypress run --spec "cypress/e2e/journeys/**"
+npx cypress run --spec "cypress/e2e/regularHoursPage/**"
+```
 
-#### Page Launch Instructions
+## Project structure
 
-To launch the page locally, follow these simple steps:
+```
+cypress/
+├── e2e/
+│   ├── homepage/                     start page
+│   ├── irregularHoursQuestionPage/   "irregular hours or part of the year?" question
+│   ├── irregularHoursPage/           dates for irregular hours
+│   ├── regularHoursPage/             regular hours options, days per week, full-year days
+│   └── journeys/                     end-to-end journeys, one test per journey
+├── fixtures/
+│   ├── invalidData.json              invalid dates and numbers used by validation tests
+│   └── journeys/                     journey definitions (one typed .ts file per journey)
+└── support/
+    ├── commands.js                   custom navigation commands
+    ├── commands.d.ts                 types for the custom commands
+    ├── journeyRunner.ts              Journey type and runJourney() function
+    └── pageObjects/                  selectors and helpers for each page
+```
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the application:
-   ```bash
-   npm start
-   ```
-3. Open your web browser and navigate to:
-   ```bash
-   http://localhost:8080/
-   ```
+## Test approach
 
-## 🕗 Time Allocation
+The tests are in two layers:
 
-There's no strict time limit for completing this task before the specified deadline given, we don't expect an extensive number of tests, but a well-rounded selection is appreciated.
+- **Page specs** (`e2e/` folders except `journeys/`) check one page each: its options, its validation, and its navigation.
+- **Journeys** (`e2e/journeys/`) run a complete route through the calculator and check the entitlement it shows. Each journey is a data file in `fixtures/journeys/`, so a new route only needs a new fixture and one line in `journeys.cy.ts`.
 
-If you have the time and inclination, feel free to attempt Task 2 (bonus task), also provide any additional thoughts on your framework solution, with any further considerations you would take in to account if you had more time.
+Journeys are data-driven because most routes differ only in their inputs. A journey file lists the choices to make at each step, and `runJourney()` performs them.
 
-## 📨 Presenting/Submitting Your Solution
+### Adding a journey
 
-Please download and email your solution from a private Github repository you have created and send the Zip back to us. Any issues please do get in touch with the recruiter you have been speaking with.
+1. Create a file in `cypress/fixtures/journeys/`, for example `regular-dpw-leaving.ts`.
+2. If the journey reaches a page that is not yet in `questionKeys` (in `cypress/support/journeyRunner.ts`), add the page name and its `data-question-key`. You can find the key on the page's `<form>` element.
+3. Export a `Journey` object. Each step's `page` must be a name from `questionKeys`, and `expect.summaryContains` is plain text.
+4. Import it into `cypress/e2e/journeys/journeys.cy.ts` and add an `it` block that calls `runJourney()`.
+
+## Coverage
+
+| Route through the calculator | Covered by |
+|---|---|
+| Start page and "Start now" | `homepage/homepage.cy.ts` |
+| Irregular hours question (Yes/No), validation and navigation | `irregularHoursQuestionPage/irregularHoursQuestionPage.cy.ts` |
+| Irregular hours dates and validation | `irregularHoursPage/irregularHoursPage.cy.ts` |
+| Irregular hours with shifts, full year | `journeys/irregular-shifts-full-year` |
+| Regular hours options (five) and validation | `regularHoursPage/regularHoursPage.cy.ts` |
+| Days worked per week: four options and validation | `regularHoursPage/daysWorkedPerWeekPage.cy.ts` |
+| Full year, days worked per week: validation and result | `regularHoursPage/fullYearPage.cy.ts` |
+| Compressed hours, full year | `journeys/regular-compressed-full-year` |
+| Days per week, starting part way through a year | `journeys/regular-dpw-starting` |
+| Hours per week, leaving part way through a year | `journeys/regular-hpw-leaving` |
+
+### Not covered
+
+- Some combinations of the holiday calculation is performed but not all of them were covered.
+
+## Known limitations
+
+- **Live site dependency.** The tests run against gov.uk. If the site changes its wording, layout or selectors, tests can fail even though the calculator works.
+- **Fixed 2026 dates.** Several journeys use dates in 2026. These will become unrealistic as time passes, and the expected values may need updating.
+- **Selectors.** Page objects rely on GOV.UK's markup. Keep them in `support/pageObjects/` so changes stay in one place.
+
+## Accessibility findings (Part 2)
+
+The findings are in [`ACCESSIBILITY.md`](./ACCESSIBILITY.md). This includes a summary table of accessibility issues found.
+
+## Tools
+
+- Cypress 16
+- TypeScript

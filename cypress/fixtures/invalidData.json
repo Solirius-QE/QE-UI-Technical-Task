@@ -1,0 +1,23 @@
+{
+    "invalidDate": [
+        { "day": "32", "month": "13", "year": "2023" },
+        { "day": "0", "month": "0", "year": "2023" },
+        { "day": "-1", "month": "-1", "year": "2023" },
+        { "day": "31", "month": "2", "year": "2023" },
+        { "day": "29", "month": "2", "year": "2023" }
+    ],
+    "invalidDaysWorkedPerWeek": [
+        "0",
+        "-1",
+        "8",
+        "10",
+        "abc"
+    ],
+    "invalidHoursWorkedPerWeek": [
+        "0",
+        "-1",
+        "169",
+        "200",
+        "abc"
+    ]
+}
